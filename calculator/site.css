@@ -169,3 +169,5 @@ footer a { color: var(--muted); }
 #cmp, #bands { min-width: 0; }
 #cmp td:first-child, #bands td:first-child { white-space: normal; }
 #cmp th, #cmp td { padding-inline: 6px; }
+.price-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.price-links a { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); text-decoration: none; font-weight: 600; font-size: 14.5px; }
