@@ -844,8 +844,11 @@ def home_related():
     items = ''.join(f'\n        <li><a href="{o["slug"]}/">{o["h1"]}<span>{o["short"]}</span></a></li>' for o in PAGES)
     return f'<!-- related:start -->\n    <nav class="related" aria-label="More calculators">\n      <h2>More mortgage calculators</h2>\n      <ul>{items}\n      </ul>\n    </nav>\n    <!-- related:end -->'
 
+# Hand-written article pages (not generated here), kept in the sitemap.
+GUIDES = ['guides/fixed-rate-ending']
+
 def sitemap():
-    urls = [BASE + '/'] + [f"{BASE}/{o['slug']}/" for o in PAGES]
+    urls = [BASE + '/'] + [f"{BASE}/{o['slug']}/" for o in PAGES] + [f'{BASE}/{g}/' for g in GUIDES]
     body = ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
