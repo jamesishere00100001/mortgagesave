@@ -845,7 +845,7 @@ def home_related():
     return f'<!-- related:start -->\n    <nav class="related" aria-label="More calculators">\n      <h2>More mortgage calculators</h2>\n      <ul>{items}\n      </ul>\n    </nav>\n    <!-- related:end -->'
 
 # Hand-written article pages (not generated here), kept in the sitemap.
-GUIDES = ['guides/fixed-rate-ending']
+GUIDES = ['guides', 'guides/fixed-rate-ending', 'guides/product-transfer-or-remortgage']
 
 def sitemap():
     urls = [BASE + '/'] + [f"{BASE}/{o['slug']}/" for o in PAGES] + [f'{BASE}/{g}/' for g in GUIDES]
