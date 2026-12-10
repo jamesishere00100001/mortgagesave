@@ -9,9 +9,10 @@ HOUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4
 
 # What the app does, as listed on every guide page. Only name features in the live App Store version.
 APP_FEATURES = ''.join(f'\n            <li>{x}</li>' for x in [
-    'Save scenarios and compare up to three side by side',
-    'A reminder before your deal reverts to the SVR',
-    'Full month-by-month schedule and PDF export',
+    'Free: a deal-end countdown and reminder, your balance today and your mortgage-free date',
+    'Free: stamp duty, affordability and loan-to-value calculators',
+    'Premium: 2-year vs 5-year fix, stay or switch lender, and early repayment charge tools',
+    'Premium: an overpayment allowance tracker, saved scenarios, comparisons and PDF export',
 ]) + '\n          '
 
 RATES = json.load(open(f'{OUT}/rates.json'))  # Bank of England benchmark snapshot (update_rates.py)
