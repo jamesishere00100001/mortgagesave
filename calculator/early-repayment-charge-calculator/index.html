@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Early Repayment Charge Calculator UK | Mortgage Save</title>
+<meta name="description" content="Work out the early repayment charge (ERC) on your mortgage: for paying it off in full, remortgaging early, or a lump sum above your 10% overpayment allowance.">
+<meta name="apple-itunes-app" content="app-id=6467675017">
+<link rel="canonical" href="https://mortgagesave.very-good-studio.com/early-repayment-charge-calculator/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mortgage Save">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Early repayment charge calculator – Mortgage Save">
+<meta property="og:description" content="Work out the early repayment charge (ERC) on your mortgage: for paying it off in full, remortgaging early, or a lump sum above your 10% overpayment allowance.">
+<meta property="og:url" content="https://mortgagesave.very-good-studio.com/early-repayment-charge-calculator/">
+<meta property="og:image" content="https://mortgagesave.very-good-studio.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Early repayment charge calculator",
+      "url": "https://mortgagesave.very-good-studio.com/early-repayment-charge-calculator/",
+      "inLanguage": "en-GB",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      },
+      "description": "Work out the early repayment charge (ERC) on your mortgage: for paying it off in full, remortgaging early, or a lump sum above your 10% overpayment allowance.",
+      "publisher": {
+        "@id": "https://very-good-studio.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Mortgage overpayment calculator",
+          "item": "https://mortgagesave.very-good-studio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Early repayment charge calculator",
+          "item": "https://mortgagesave.very-good-studio.com/early-repayment-charge-calculator/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is an early repayment charge calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It’s a percentage of the amount repaid above your allowance, or of the whole balance if you repay the mortgage in full. A 3% charge on a £200,000 balance is £6,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I avoid an early repayment charge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually, yes: keep overpayments within the yearly allowance (often 10%), port the deal if you move, or wait until the deal ends."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an early redemption fee the same as an ERC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Lenders use early repayment charge, early redemption charge and early redemption fee for the same thing. A separate small exit or discharge fee may also apply when the mortgage is closed."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://very-good-studio.com/#org",
+      "name": "Very Good Studio",
+      "url": "https://very-good-studio.com/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1v-8.5Z" fill="#E8E6FF"/></svg>
+        </span>
+        Mortgage Save
+      </a>
+      <a class="store-link" href="https://apps.apple.com/app/id6467675017" rel="noopener"><img src="../app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+    </div>
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Overpayment calculator</a> › Early repayment charge</nav>
+      <h1>Early repayment charge calculator</h1>
+      <p class="lede">See what your lender would charge if you repay during a fixed or tracker deal: the whole mortgage, or a lump sum above your yearly allowance.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="calc">
+      <form class="panel inputs-panel" id="form" novalidate>
+        <h2>Your mortgage and the repayment</h2>
+        <div class="inputs">
+          <div class="pair">
+            <div class="field" id="f-balance">
+              <label for="balance">Balance owed now</label>
+              <div class="box"><span>£</span><input id="balance" name="balance" inputmode="decimal" autocomplete="off"></div>
+              <div class="err" id="e-balance"></div>
+            </div>
+            <div class="field" id="f-repay">
+              <label for="repay">Amount you want to repay</label>
+              <div class="box"><span>£</span><input id="repay" name="repay" inputmode="decimal" autocomplete="off"></div><div class="hint">Enter the full balance if you’re leaving the deal</div>
+              <div class="err" id="e-repay"></div>
+            </div>
+          </div>
+          <div class="pair">
+            <div class="field" id="f-ercPercent">
+              <label for="ercPercent">Early repayment charge</label>
+              <div class="box"><input id="ercPercent" name="ercPercent" inputmode="decimal" autocomplete="off"><span class="after">%</span></div><div class="hint">This year’s rate, from your mortgage offer</div>
+              <div class="err" id="e-ercPercent"></div>
+            </div>
+            <div class="field" id="f-allowancePercent">
+              <label for="allowancePercent">Yearly allowance</label>
+              <div class="box"><input id="allowancePercent" name="allowancePercent" inputmode="decimal" autocomplete="off"><span class="after">%</span></div><div class="hint">Usually 10%</div>
+              <div class="err" id="e-allowancePercent"></div>
+            </div>
+          </div>
+          <div class="field" id="f-overpaidSoFar">
+              <label for="overpaidSoFar">Already overpaid this year</label>
+              <div class="box"><span>£</span><input id="overpaidSoFar" name="overpaidSoFar" inputmode="decimal" autocomplete="off"></div><div class="hint">Counts towards the allowance</div>
+              <div class="err" id="e-overpaidSoFar"></div>
+            </div>
+          <div class="example-note"><span>Example figures. Change them to yours. They stay in this browser.</span></div>
+        </div>
+      </form>
+
+      <div class="results">
+        <section class="panel">
+          <h2>Early repayment charge</h2>
+          <div class="headline"><span class="k" id="h-k">Charge</span><span class="v" id="h-erc">–</span><span class="s" id="h-sub"></span></div>
+          <div class="stats">
+            <div class="stat"><span class="k">Allowance left this year</span><span class="v" id="s-left">–</span></div>
+            <div class="stat"><span class="k">Charged on</span><span class="v" id="s-on">–</span></div>
+            <div class="stat"><span class="k">Repay with no charge</span><span class="v" id="s-free">–</span></div>
+          </div>
+        </section>
+        <section class="panel saving">
+          <h2>Worth paying it?</h2>
+          <div id="out"></div>
+        </section>
+
+        <section class="panel app">
+          <h2>Mortgage Save for iPhone</h2>
+          <p class="pitch">Track your overpayment allowance through the year and get reminded before your deal ends, when the charge stops.</p>
+          <ul>
+            <li>Save scenarios and compare up to three side by side</li>
+            <li>A reminder before your deal reverts to the SVR</li>
+            <li>Full month-by-month schedule and PDF export</li>
+          </ul>
+          <a class="cta" href="https://apps.apple.com/app/id6467675017" rel="noopener"><img src="../app-store-badge.svg" alt="Download Mortgage Save on the App Store" width="150" height="50" loading="lazy"></a>
+        </section>
+      </div>
+    </div>
+
+    <article class="article">
+      <h2>What an early repayment charge is</h2>
+<p>An early repayment charge (ERC), sometimes called an early redemption fee or exit penalty, is what a lender charges if you repay more than it allows during a fixed or tracker deal. It’s a percentage of the amount repaid, set out in your mortgage offer, and it usually falls each year of the deal: 5%, 4%, 3%, 2%, 1% on a five-year fix is common.</p>
+<h2>When you pay it, and when you don’t</h2>
+<ul>
+<li><strong>Paying off the whole mortgage</strong> or remortgaging to another lender during the deal: the charge is normally on the whole balance.</li>
+<li><strong>Overpaying part of it:</strong> most deals let you repay up to 10% of the balance each year for free. Only the amount above that is charged.</li>
+<li><strong>Moving home:</strong> many deals are portable, so you can take the rate with you and avoid the charge.</li>
+<li><strong>After the deal ends</strong> you’re normally on the SVR, with no ERC at all.</li>
+</ul>
+<h2>Is it ever worth paying?</h2>
+<p>Sometimes. If rates have fallen a long way, a cheaper deal can save more than the charge costs. Compare the two over the months left on your current deal with the <a href="../leave-fixed-rate-early-calculator/">leave a fixed rate early calculator</a>, which counts the charge and any new fees.</p>
+<h2>Check your own figures</h2>
+<p>Your mortgage offer or annual statement lists the ERC for each year and the allowance. Some lenders work the allowance out on the balance at the start of the year, others on the balance when you pay, so ask for a redemption statement before you repay a large sum.</p>
+      <h2>How is an early repayment charge calculated?</h2>
+<p>It’s a percentage of the amount repaid above your allowance, or of the whole balance if you repay the mortgage in full. A 3% charge on a £200,000 balance is £6,000.</p>
+<h2>Can I avoid an early repayment charge?</h2>
+<p>Usually, yes: keep overpayments within the yearly allowance (often 10%), port the deal if you move, or wait until the deal ends.</p>
+<h2>Is an early redemption fee the same as an ERC?</h2>
+<p>Yes. Lenders use early repayment charge, early redemption charge and early redemption fee for the same thing. A separate small exit or discharge fee may also apply when the mortgage is closed.</p>
+
+    </article>
+
+    <nav class="related" aria-label="More calculators">
+      <h2>More mortgage calculators</h2>
+      <ul><li><a href="../">Mortgage overpayment calculator<span>Monthly overpayments across your deal and the SVR</span></a></li><li><a href="../lump-sum-overpayment-calculator/">Lump sum mortgage overpayment calculator<span>A one-off payment: interest and time saved</span></a></li><li><a href="../mortgage-overpayment-allowance-calculator/">How much can I overpay my mortgage?<span>Your 10% allowance and any charge over it</span></a></li><li><a href="../fixed-rate-ending-calculator/">Fixed rate ending calculator<span>Your payment on the SVR vs a new deal</span></a></li><li><a href="../overpay-mortgage-or-save-calculator/">Overpay your mortgage or save?<span>Interest saved vs interest earned after tax</span></a></li><li><a href="../stamp-duty-calculator/">Stamp duty calculator<span>England and NI, with first-time buyer relief</span></a></li><li><a href="../loan-to-value-calculator/">Loan to value calculator<span>Your LTV band and the gap to the next one</span></a></li><li><a href="../how-much-can-i-borrow-calculator/">How much can I borrow?<span>A quick income-multiple estimate</span></a></li><li><a href="../2-year-vs-5-year-fix-calculator/">2-year vs 5-year fix calculator<span>Which fix costs less, and the break-even rate</span></a></li><li><a href="../leave-fixed-rate-early-calculator/">Should I leave my fixed rate early?<span>Is a cheaper deal worth the early repayment charge?</span></a></li><li><a href="../average-mortgage-rates/">Average UK mortgage rates<span>Bank of England averages, and how your rate compares</span></a></li></ul>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Figures are estimates for guidance only and aren’t financial advice. Your lender’s statement is the final word. Interest is calculated monthly at the rates you enter.</span>
+    <span>Everything you type stays in your browser. Nothing is sent or stored. <a href="https://very-good-studio.com/apps/mortgage-save/privacy-policy.html">Privacy policy</a></span>
+  </div>
+</footer>
+
+<script type="module">
+import { setup, $, gbp0, plain } from '../guide.js';
+import { earlyRepaymentCharge } from '../tools.js';
+
+setup({
+  fields: {
+    balance: { min: 1000, max: 10000000, money: true },
+    repay: { min: 1, max: 10000000, money: true },
+    ercPercent: { min: 0, max: 10 },
+    allowancePercent: { min: 0, max: 100 },
+    overpaidSoFar: { min: 0, max: 10000000, money: true },
+  },
+  defaults: { balance: 200000, repay: 30000, ercPercent: 3, allowancePercent: 10, overpaidSoFar: 0 },
+  check: (d) => (d.repay > d.balance ? { repay: 'This is more than you owe' } : {}),
+  showInvalid: () => { $('h-erc').textContent = '–'; $('out').innerHTML = '<p class="empty-over">Check the figures marked in red.</p>'; },
+  render: (d) => {
+    const r = earlyRepaymentCharge(d);
+    $('h-k').textContent = r.fullRepayment ? 'Charge for repaying in full' : 'Charge on this repayment';
+    $('h-erc').textContent = gbp0.format(r.charge);
+    $('h-sub').textContent = r.charge > 0 ? `${plain(d.ercPercent)}% of ${gbp0.format(r.chargeable)}` : 'No charge: it’s within your allowance';
+    $('s-left').textContent = r.fullRepayment ? 'n/a' : gbp0.format(r.allowanceLeft);
+    $('s-on').textContent = gbp0.format(r.chargeable);
+    $('s-free').textContent = r.fullRepayment ? '£0' : gbp0.format(r.allowanceLeft);
+    $('out').innerHTML = r.fullRepayment ? `
+      <p>Leaving the deal early costs ${gbp0.format(r.charge)} at ${plain(d.ercPercent)}%. Whether a new rate saves more than that depends on the months left on your deal.</p>
+      <p><a href="../leave-fixed-rate-early-calculator/">Compare staying with leaving early</a>.</p>` : r.charge > 0 ? `
+      <p>Repay ${gbp0.format(r.allowanceLeft)} now and the rest after your allowance resets, or when your deal ends, and you’d pay no charge.</p>
+      <p>See what the free part saves with the <a href="../lump-sum-overpayment-calculator/">lump sum calculator</a>.</p>` : `
+      <p>This repayment is inside your allowance, so there’s no charge. You could still repay ${gbp0.format(Math.max(r.allowanceLeft - r.repay, 0))} more this year without one.</p>
+      <p>See what it saves with the <a href="../lump-sum-overpayment-calculator/">lump sum calculator</a>.</p>`;
+  },
+});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3850486203cd40769943ba21bf3ae65b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

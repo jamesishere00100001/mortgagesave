@@ -72,3 +72,34 @@ export function overpayOrSave(s) {
     winner: Math.abs(overpay - save) < 0.5 ? 'tie' : overpay > save ? 'overpay' : 'save',
   };
 }
+
+/**
+ * Early repayment charge on a repayment during a fixed or tracker deal.
+ * c: { balance, repay, ercPercent, allowancePercent, overpaidSoFar }
+ * Repaying the whole balance (leaving the deal) is charged on the whole balance,
+ * as in RemortgageCalculator.compareEarlyExit. A part repayment is only charged on
+ * the amount above this year's allowance, as in allowance() above.
+ */
+export function earlyRepaymentCharge(c) {
+  const balance = Math.max(c.balance || 0, 0);
+  const repay = Math.min(Math.max(c.repay || 0, 0), balance);
+  const full = balance > 0 && repay >= balance;
+  const a = allowance({
+    balance,
+    allowancePercent: c.allowancePercent,
+    overpaidSoFar: Math.max(c.overpaidSoFar || 0, 0) + repay,
+    ercPercent: c.ercPercent,
+  });
+  const previouslyOver = Math.max((c.overpaidSoFar || 0) - a.yearly, 0);
+  const chargeable = full ? balance : Math.max(a.overBy - previouslyOver, 0);
+  const charge = (chargeable * (c.ercPercent || 0)) / 100;
+  const freeLeft = full ? 0 : Math.max(a.yearly - Math.max(c.overpaidSoFar || 0, 0), 0);
+  return {
+    fullRepayment: full,
+    repay,
+    allowanceLeft: freeLeft,
+    chargeable,
+    charge,
+    repayWithoutCharge: full ? 0 : Math.min(repay, freeLeft),
+  };
+}

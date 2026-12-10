@@ -14,6 +14,7 @@ APP_FEATURES = ''.join(f'\n            <li>{x}</li>' for x in [
     'Full month-by-month schedule and PDF export',
 ]) + '\n          '
 
+RATES = json.load(open(f'{OUT}/rates.json'))  # Bank of England benchmark snapshot (update_rates.py)
 PAGES = []  # filled below; also used for "related" links
 
 def field(id, label, kind='num', hint=None, options=None):
@@ -336,7 +337,7 @@ setup({
 # ---------- 3. Fixed rate ending ----------
 PAGES.append(dict(
   slug='fixed-rate-ending-calculator',
-  title='Fixed Rate Ending: SVR vs New Deal Calculator | Mortgage Save',
+  title='SVR Mortgage Calculator: When Your Fix Ends | Mortgage Save',
   desc='Is your fixed rate mortgage ending? See your new monthly payment on your lender’s standard variable rate, on a new deal, and what a year of doing nothing would cost.',
   h1='Fixed rate ending calculator',
   short='Your payment on the SVR vs a new deal',
@@ -346,7 +347,7 @@ PAGES.append(dict(
   form='\n          '.join([
     pair(field('balance', 'Balance when the deal ends', 'money'), field('yearsLeft', 'Years left then', 'yrs')),
     field('currentRate', 'Your current fixed rate', 'pct'),
-    pair(field('svr', 'Lender’s SVR', 'pct'), field('newRate', 'New deal rate', 'pct', 'A rate you’ve been offered or seen')),
+    pair(field('svr', 'Lender’s SVR', 'pct'), field('newRate', 'New deal rate', 'pct', f"The average 2-year fix at 75% LTV was {RATES['series']['fix2_75'][-1]:.2f}% in {__import__('calendar').month_name[int(RATES['latest'][5:])]} {RATES['latest'][:4]}. <a href=\"../average-mortgage-rates/\">See average rates</a>")),
   ]),
   results='''<section class="panel">
           <h2>Your new payment</h2>
@@ -387,7 +388,7 @@ setup({
     svr: { min: 0, max: 25 },
     newRate: { min: 0, max: 25 },
   },
-  defaults: { balance: 180000, yearsLeft: 20, currentRate: 1.9, svr: 7.5, newRate: 4.4 },
+  defaults: { balance: 180000, yearsLeft: 20, currentRate: 1.9, svr: 7.5, newRate: 5.3 },
   showInvalid: () => { $('out').innerHTML = '<p class="empty-over">Check the figures marked in red.</p>'; },
   render: (d) => {
     const e = dealEnd({ balance: d.balance, yearsLeft: d.yearsLeft, currentRate: d.currentRate, svr: d.svr, newRate: d.newRate });
@@ -559,7 +560,7 @@ setup({
 # ---------- 6. Loan to value ----------
 PAGES.append(dict(
   slug='loan-to-value-calculator',
-  title='Loan to Value (LTV) Calculator UK | Mortgage Save',
+  title='LTV Calculator UK, for Buying or Remortgaging | Mortgage Save',
   desc='Work out your mortgage loan-to-value (LTV), which lender band it falls in, and how much you’d need to pay off to reach the next, cheaper band before you remortgage.',
   h1='Loan to value calculator',
   short='Your LTV band and the gap to the next one',
@@ -840,6 +841,260 @@ setup({
 });
 '''))
 
+# ---------- 10. Early repayment charge ----------
+PAGES.append(dict(
+  slug='early-repayment-charge-calculator',
+  title='Early Repayment Charge Calculator UK | Mortgage Save',
+  desc='Work out the early repayment charge (ERC) on your mortgage: for paying it off in full, remortgaging early, or a lump sum above your 10% overpayment allowance.',
+  h1='Early repayment charge calculator',
+  short='The ERC on paying off or overpaying early',
+  crumb='Early repayment charge',
+  lede='See what your lender would charge if you repay during a fixed or tracker deal: the whole mortgage, or a lump sum above your yearly allowance.',
+  form_title='Your mortgage and the repayment',
+  form='\n          '.join([
+    pair(field('balance', 'Balance owed now', 'money'), field('repay', 'Amount you want to repay', 'money', 'Enter the full balance if you’re leaving the deal')),
+    pair(field('ercPercent', 'Early repayment charge', 'pct', 'This year’s rate, from your mortgage offer'), field('allowancePercent', 'Yearly allowance', 'pct', 'Usually 10%')),
+    field('overpaidSoFar', 'Already overpaid this year', 'money', 'Counts towards the allowance'),
+  ]),
+  results='''<section class="panel">
+          <h2>Early repayment charge</h2>
+          <div class="headline"><span class="k" id="h-k">Charge</span><span class="v" id="h-erc">–</span><span class="s" id="h-sub"></span></div>
+          <div class="stats">
+            <div class="stat"><span class="k">Allowance left this year</span><span class="v" id="s-left">–</span></div>
+            <div class="stat"><span class="k">Charged on</span><span class="v" id="s-on">–</span></div>
+            <div class="stat"><span class="k">Repay with no charge</span><span class="v" id="s-free">–</span></div>
+          </div>
+        </section>
+        <section class="panel saving">
+          <h2>Worth paying it?</h2>
+          <div id="out"></div>
+        </section>''',
+  pitch='Track your overpayment allowance through the year and get reminded before your deal ends, when the charge stops.',
+  article='''<h2>What an early repayment charge is</h2>
+<p>An early repayment charge (ERC), sometimes called an early redemption fee or exit penalty, is what a lender charges if you repay more than it allows during a fixed or tracker deal. It’s a percentage of the amount repaid, set out in your mortgage offer, and it usually falls each year of the deal: 5%, 4%, 3%, 2%, 1% on a five-year fix is common.</p>
+<h2>When you pay it, and when you don’t</h2>
+<ul>
+<li><strong>Paying off the whole mortgage</strong> or remortgaging to another lender during the deal: the charge is normally on the whole balance.</li>
+<li><strong>Overpaying part of it:</strong> most deals let you repay up to 10% of the balance each year for free. Only the amount above that is charged.</li>
+<li><strong>Moving home:</strong> many deals are portable, so you can take the rate with you and avoid the charge.</li>
+<li><strong>After the deal ends</strong> you’re normally on the SVR, with no ERC at all.</li>
+</ul>
+<h2>Is it ever worth paying?</h2>
+<p>Sometimes. If rates have fallen a long way, a cheaper deal can save more than the charge costs. Compare the two over the months left on your current deal with the <a href="../leave-fixed-rate-early-calculator/">leave a fixed rate early calculator</a>, which counts the charge and any new fees.</p>
+<h2>Check your own figures</h2>
+<p>Your mortgage offer or annual statement lists the ERC for each year and the allowance. Some lenders work the allowance out on the balance at the start of the year, others on the balance when you pay, so ask for a redemption statement before you repay a large sum.</p>''',
+  faq=[
+    ('How is an early repayment charge calculated?', 'It’s a percentage of the amount repaid above your allowance, or of the whole balance if you repay the mortgage in full. A 3% charge on a £200,000 balance is £6,000.'),
+    ('Can I avoid an early repayment charge?', 'Usually, yes: keep overpayments within the yearly allowance (often 10%), port the deal if you move, or wait until the deal ends.'),
+    ('Is an early redemption fee the same as an ERC?', 'Yes. Lenders use early repayment charge, early redemption charge and early redemption fee for the same thing. A separate small exit or discharge fee may also apply when the mortgage is closed.'),
+  ],
+  script='''
+import { setup, $, gbp0, plain } from '../guide.js';
+import { earlyRepaymentCharge } from '../tools.js';
+
+setup({
+  fields: {
+    balance: { min: 1000, max: 10000000, money: true },
+    repay: { min: 1, max: 10000000, money: true },
+    ercPercent: { min: 0, max: 10 },
+    allowancePercent: { min: 0, max: 100 },
+    overpaidSoFar: { min: 0, max: 10000000, money: true },
+  },
+  defaults: { balance: 200000, repay: 30000, ercPercent: 3, allowancePercent: 10, overpaidSoFar: 0 },
+  check: (d) => (d.repay > d.balance ? { repay: 'This is more than you owe' } : {}),
+  showInvalid: () => { $('h-erc').textContent = '–'; $('out').innerHTML = '<p class="empty-over">Check the figures marked in red.</p>'; },
+  render: (d) => {
+    const r = earlyRepaymentCharge(d);
+    $('h-k').textContent = r.fullRepayment ? 'Charge for repaying in full' : 'Charge on this repayment';
+    $('h-erc').textContent = gbp0.format(r.charge);
+    $('h-sub').textContent = r.charge > 0 ? `${plain(d.ercPercent)}% of ${gbp0.format(r.chargeable)}` : 'No charge: it’s within your allowance';
+    $('s-left').textContent = r.fullRepayment ? 'n/a' : gbp0.format(r.allowanceLeft);
+    $('s-on').textContent = gbp0.format(r.chargeable);
+    $('s-free').textContent = r.fullRepayment ? '£0' : gbp0.format(r.allowanceLeft);
+    $('out').innerHTML = r.fullRepayment ? `
+      <p>Leaving the deal early costs ${gbp0.format(r.charge)} at ${plain(d.ercPercent)}%. Whether a new rate saves more than that depends on the months left on your deal.</p>
+      <p><a href="../leave-fixed-rate-early-calculator/">Compare staying with leaving early</a>.</p>` : r.charge > 0 ? `
+      <p>Repay ${gbp0.format(r.allowanceLeft)} now and the rest after your allowance resets, or when your deal ends, and you’d pay no charge.</p>
+      <p>See what the free part saves with the <a href="../lump-sum-overpayment-calculator/">lump sum calculator</a>.</p>` : `
+      <p>This repayment is inside your allowance, so there’s no charge. You could still repay ${gbp0.format(Math.max(r.allowanceLeft - r.repay, 0))} more this year without one.</p>
+      <p>See what it saves with the <a href="../lump-sum-overpayment-calculator/">lump sum calculator</a>.</p>`;
+  },
+});
+'''))
+
+# ---------- 11. Average mortgage rates (Bank of England benchmark) ----------
+
+def _month_name(ym):
+    import calendar
+    y, m = ym.split('-')
+    return f'{calendar.month_name[int(m)]} {y}'
+
+def _rates_table():
+    s = RATES['series']
+    def chg(k, back):
+        v = s[k]
+        if len(v) <= back or v[-1] is None or v[-1 - back] is None: return '–'
+        d = round(v[-1] - v[-1 - back], 2)
+        return ('+' if d > 0 else '−' if d < 0 else '') + f'{abs(d):.2f}'
+    rows = [('2-year fix, 60% LTV', 'fix2_60'), ('2-year fix, 75% LTV', 'fix2_75'), ('2-year fix, 85% LTV', 'fix2_85'),
+            ('2-year fix, 90% LTV', 'fix2_90'), ('2-year fix, 95% LTV', 'fix2_95'), ('5-year fix, 60% LTV', 'fix5_60'),
+            ('5-year fix, 75% LTV', 'fix5_75'), ('5-year fix, 90% LTV', 'fix5_90'), ('5-year fix, 95% LTV', 'fix5_95'),
+            ('Revert-to rate (SVR)', 'svr')]
+    body = ''.join(f'<tr><td>{n}</td><td>{s[k][-1]:.2f}%</td><td>{chg(k, 1)}</td><td>{chg(k, 12)}</td></tr>' for n, k in rows)
+    return f'<thead><tr><th>Mortgage</th><th>Average rate</th><th>1 month</th><th>12 months</th></tr></thead><tbody>{body}</tbody>'
+
+def _sparkline():
+    s = RATES['series']; n = 24
+    a, b = s['fix2_75'][-n:], s['fix5_75'][-n:]
+    lo, hi = min(a + b) - 0.2, max(a + b) + 0.2
+    W, H = 600, 160
+    pts = lambda v: ' '.join(f'{i * W / (len(v) - 1):.1f},{H - (x - lo) / (hi - lo) * H:.1f}' for i, x in enumerate(v))
+    first = _month_name(RATES['months'][-n])
+    return (f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Average 2-year and 5-year fixed rates at 75% LTV, {first} to {_month_name(RATES["latest"])}" style="display:block;margin-top:12px;overflow:visible">'
+            f'<polyline fill="none" stroke="#5B4FE5" stroke-width="3" points="{pts(a)}"/>'
+            f'<polyline fill="none" stroke="#1BA97F" stroke-width="3" stroke-dasharray="6 5" points="{pts(b)}"/></svg>'
+            f'<p class="hint" style="margin-top:6px"><span style="color:#5B4FE5">━</span> 2-year fix &nbsp; <span style="color:#1BA97F">╍</span> 5-year fix, both at 75% LTV, {first} to {_month_name(RATES["latest"])}. Low {lo + 0.2:.2f}%, high {hi - 0.2:.2f}%.</p>')
+
+_L = RATES['series']; _M = _month_name(RATES['latest'])
+PAGES.append(dict(
+  slug='average-mortgage-rates',
+  title=f'Average UK Mortgage Rates ({_M}) | Mortgage Save',
+  desc=f'Average UK 2-year and 5-year fixed mortgage rates by loan to value, from Bank of England data for {_M}, and a quick check of how your rate compares.',
+  h1='Average UK mortgage rates',
+  short='Bank of England averages, and how your rate compares',
+  crumb='Average mortgage rates',
+  lede=f'The average quoted rates on new UK fixed-rate mortgages in {_M}, from the Bank of England. Enter your deal to see how it compares.',
+  form_title='Your deal',
+  form='\n          '.join([
+    pair(field('balance', 'Balance', 'money'), field('years', 'Years left on the mortgage', 'yrs')),
+    pair(field('rate', 'Your rate (or one you’re offered)', 'pct'), field('fix', 'Fixed for', 'select', None, [('2', '2 years'), ('5', '5 years')])),
+    field('ltv', 'Loan to value', 'select', 'Not sure? Use the <a href="../loan-to-value-calculator/">LTV calculator</a>', [('60', 'Up to 60%'), ('75', 'Up to 75%'), ('85', 'Up to 85%'), ('90', 'Up to 90%'), ('95', 'Up to 95%')]),
+  ]),
+  results=f'''<section class="panel">
+          <h2>Your rate against the average</h2>
+          <div class="headline"><span class="k" id="h-k">Average</span><span class="v" id="h-v">–</span><span class="s" id="h-sub"></span></div>
+          <div class="stats">
+            <div class="stat"><span class="k">Your payment</span><span class="v" id="s-you">–</span></div>
+            <div class="stat"><span class="k">At the average</span><span class="v" id="s-avg">–</span></div>
+            <div class="stat"><span class="k" id="s-deal-k">Over the deal</span><span class="v" id="s-deal">–</span></div>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Average rates, {_M}</h2>
+          <div class="table-scroll"><table>{_rates_table()}</table></div>
+          {_sparkline()}
+          <p class="hint">Source: Bank of England, quoted household interest rates (series IUMZICQ, IUMBV34, IUMZICR, IUMB482, IUM2WTL, IUMZO27, IUMBV42, IUMZO28, IUM5WTL, IUMTLMV). Contains public sector information licensed under the Open Government Licence v3.0. Changes are in percentage points.</p>
+        </section>''',
+  pitch='Get reminded before your deal ends, so you can lock in a rate while it’s still a good one.',
+  article=f'''<h2>Where these rates come from</h2>
+<p>The Bank of England publishes the average interest rate lenders advertise on new mortgages each month, split by how long the rate is fixed and the loan to value (LTV). The figures are for {_M}, published early the following month. They’re averages of advertised rates, so most deals don’t include the arrangement fee, and the best buys on the day can be lower.</p>
+<h2>Why your LTV matters</h2>
+<p>The lower your loan to value, the lower the rate lenders tend to offer. In {_M} the average 2-year fix was {_L['fix2_60'][-1]:.2f}% at 60% LTV and {_L['fix2_95'][-1]:.2f}% at 95%. If you’re close to the next band down, overpaying before you remortgage can get you the cheaper rate.</p>
+<h2>2-year or 5-year?</h2>
+<p>A 5-year fix gives you certainty for longer. A 2-year fix lets you move sooner if rates fall but means paying fees and taking whatever rate is on offer when it ends. The <a href="../2-year-vs-5-year-fix-calculator/">2-year vs 5-year fix calculator</a> shows the re-fix rate where they break even.</p>
+<h2>The revert-to rate</h2>
+<p>The average standard variable or revert-to rate was {_L['svr'][-1]:.2f}% in {_M}. That’s what most borrowers move onto when a deal ends without a new one in place. The <a href="../fixed-rate-ending-calculator/">fixed rate ending calculator</a> shows what that does to your payment.</p>''',
+  faq=[
+    (f'What is the average 2-year fixed mortgage rate in the UK?', f'In {_M} the Bank of England’s average quoted 2-year fixed rate was {_L["fix2_75"][-1]:.2f}% at 75% loan to value, ranging from {_L["fix2_60"][-1]:.2f}% at 60% to {_L["fix2_95"][-1]:.2f}% at 95%.'),
+    (f'What is the average 5-year fixed mortgage rate in the UK?', f'In {_M} the average quoted 5-year fixed rate was {_L["fix5_75"][-1]:.2f}% at 75% loan to value and {_L["fix5_95"][-1]:.2f}% at 95%.'),
+    ('How often are these rates updated?', 'The Bank of England publishes them monthly, on the fifth working day of the following month. This page is updated after each release.'),
+  ],
+  script='''
+import { setup, $, gbp0, gbp2, plain } from '../guide.js';
+import { benchmarkFor, compareRate } from '../rates.js';
+
+const LATEST = __LATEST__;
+setup({
+  fields: {
+    balance: { min: 1000, max: 10000000, money: true },
+    years: { min: 1, max: 50 },
+    rate: { min: 0, max: 25 },
+    fix: { text: true },
+    ltv: { text: true },
+  },
+  defaults: { balance: 200000, years: 25, rate: 5.5, fix: '5', ltv: '75' },
+  showInvalid: () => { $('h-v').textContent = '–'; },
+  render: (d) => {
+    const p = benchmarkFor(Number(d.fix), Number(d.ltv));
+    const avg = LATEST[p.key];
+    const r = compareRate({ balance: d.balance, years: d.years, yourRate: d.rate, averageRate: avg, dealYears: p.fix });
+    $('h-k').textContent = `Average ${p.fix}-year fix at ${p.ltv}% LTV`;
+    $('h-v').textContent = `${avg.toFixed(2)}%`;
+    $('h-sub').textContent = r.verdict === 'about average' ? `Your ${plain(d.rate)}% is about average` : `Your ${plain(d.rate)}% is ${plain(+Math.abs(r.rateGap).toFixed(2))} points ${r.verdict === 'below average' ? 'below' : 'above'} the average`;
+    $('s-you').textContent = gbp2.format(r.yours);
+    $('s-avg').textContent = gbp2.format(r.average);
+    $('s-deal-k').textContent = r.perMonth > 0 ? `Extra over ${p.fix} years` : `Saved over ${p.fix} years`;
+    $('s-deal').textContent = gbp0.format(Math.abs(r.overDeal));
+  },
+});
+'''.replace('__LATEST__', json.dumps({k: v[-1] for k, v in RATES['series'].items()}))))
+
+# ---------- Stamp duty on common prices (programmatic, one page per price) ----------
+# Mirrors property.js stampDuty(); sdlt.test.mjs checks every page's figures against it.
+SD_PRICES = [100_000, 125_000, 150_000, 160_000, 180_000, 190_000, 200_000, 220_000, 250_000, 275_000, 300_000,
+             310_000, 325_000, 330_000, 350_000, 375_000, 400_000, 425_000, 450_000, 500_000, 550_000, 600_000,
+             650_000, 700_000, 750_000, 800_000, 850_000, 900_000, 1_000_000, 1_500_000]
+_STD = [(0, 125_000, 0), (125_000, 250_000, 2), (250_000, 925_000, 5), (925_000, 1_500_000, 10), (1_500_000, None, 12)]
+_FTB = [(0, 300_000, 0), (300_000, 500_000, 5)]
+
+def sdlt(price, buyer):
+    relief = buyer == 'firstTimeBuyer' and price <= 500_000
+    sur = 5 if buyer == 'additionalProperty' and price >= 40_000 else 0
+    out = []
+    for lo, hi, rate in (_FTB if relief else _STD):
+        if price <= lo: continue
+        top = price if hi is None else min(price, hi)
+        out.append((lo, hi, rate + sur, top - lo, (top - lo) * (rate + sur) / 100))
+    return int(sum(b[4] for b in out) // 1), out
+
+def money(n): return f'£{n:,.0f}'
+def short_price(p): return f'£{p // 1_000_000}m' if p % 1_000_000 == 0 else (f'£{p / 1_000_000:g}m' if p >= 1_000_000 else f'£{p // 1000}k')
+
+_SDC = next(o for o in PAGES if o['slug'] == 'stamp-duty-calculator')
+SD_PAGES = []
+for price in SD_PRICES:
+    mover, mb = sdlt(price, 'homeMover'); ftb, _ = sdlt(price, 'firstTimeBuyer'); add, _ = sdlt(price, 'additionalProperty')
+    P = money(price)
+    bands = ''.join(f'<tr><td>{money(0 if lo == 0 else lo + 1)} to {money(min(price, hi) if hi else price)}</td><td>{r}%</td><td>{money(tax)}</td></tr>' for lo, hi, r, taxable, tax in mb)
+    ftb_line = (f'Nothing: first-time buyers pay no stamp duty on homes up to £300,000.' if ftb == 0 else
+                f'{money(ftb)}, with first-time buyer relief (nothing on the first £300,000, then 5%).' if price <= 500_000 else
+                f'{money(ftb)}. Relief stops at £500,000, so first-time buyers pay the same as home movers.')
+    SD_PAGES.append(dict(
+      slug=f'stamp-duty-on-{price}',
+      title=f'Stamp Duty on {P}: {money(mover)} (2026) | Mortgage Save',
+      desc=f'Stamp duty on a {P} home in England or Northern Ireland: {money(mover)} if you’re moving home, {money(ftb)} for a first-time buyer and {money(add)} for a second home, with the band-by-band sum.',
+      h1=f'Stamp duty on a {P} house',
+      short=short_price(price),
+      crumb=f'Stamp duty on {P}',
+      lede=f'Moving home: <strong>{money(mover)}</strong>. First-time buyer: <strong>{money(ftb)}</strong>. Additional property: <strong>{money(add)}</strong>. Rates for England and Northern Ireland from 1 April 2025.',
+      form_title='Change the details',
+      form='\n          '.join([
+        field('price', 'Purchase price', 'money'),
+        field('buyer', 'You are', 'select', None, [('homeMover', 'Moving home or buying your only home'), ('firstTimeBuyer', 'A first-time buyer'), ('additionalProperty', 'Buying an additional property')]),
+        field('nonResident', 'Non-UK resident?', 'select', 'Adds 2% if you haven’t been in the UK for 183 days in the year before buying.', [('no', 'No'), ('yes', 'Yes')]),
+      ]),
+      results=_SDC['results'],
+      pitch=_SDC['pitch'],
+      article=f'''<div data-sdlt="{price}" data-mover="{mover}" data-ftb="{ftb}" data-additional="{add}" hidden></div>
+<h2>How the {money(mover)} is worked out</h2>
+<p>Stamp duty is charged in bands, so each rate only applies to the slice of the price inside it. For a home mover buying at {P}:</p>
+<div class="table-scroll"><table><thead><tr><th>Slice of the price</th><th>Rate</th><th>Tax</th></tr></thead><tbody>{bands}<tr><td><strong>Total</strong></td><td>{mover / price * 100:.2f}% overall</td><td><strong>{money(mover)}</strong></td></tr></tbody></table></div>
+<h2>If you’re a first-time buyer</h2>
+<p>{ftb_line}</p>
+<h2>If it’s a second home or buy-to-let</h2>
+<p>{money(add)}. Additional properties pay 5 percentage points more in every band. If you’re replacing your main home and sell the old one within three years, you can usually reclaim the extra. Non-UK residents pay a further 2%.</p>
+<p>For any other price, use the <a href="../stamp-duty-calculator/">stamp duty calculator</a>. Scotland and Wales have their own taxes with different bands.</p>''',
+      faq=[
+        (f'How much stamp duty do I pay on {P}?', f'{money(mover)} if you’re moving home or buying your only home in England or Northern Ireland, {money(ftb)} as a first-time buyer, and {money(add)} for an additional property.'),
+        (f'Do first-time buyers pay stamp duty on {P}?', ftb_line),
+      ],
+      script=_SDC['script'].replace("defaults: { price: 300000, buyer: 'firstTimeBuyer', nonResident: 'no' }", f"defaults: {{ price: {price}, buyer: 'homeMover', nonResident: 'no' }}"),
+    ))
+assert all(f'price: {p},' in s['script'] for p, s in zip(SD_PRICES, SD_PAGES))
+# The calculator page links to every price page (the hub for them).
+_SDC['article'] += '\n<h2>Stamp duty on common prices</h2>\n<ul class="price-links">' + ''.join(
+    f'<li><a href="../{o["slug"]}/">{o["short"]}</a></li>' for o in SD_PAGES) + '</ul>'
+
 def home_related():
     items = ''.join(f'\n        <li><a href="{o["slug"]}/">{o["h1"]}<span>{o["short"]}</span></a></li>' for o in PAGES)
     return f'<!-- related:start -->\n    <nav class="related" aria-label="More calculators">\n      <h2>More mortgage calculators</h2>\n      <ul>{items}\n      </ul>\n    </nav>\n    <!-- related:end -->'
@@ -848,7 +1103,7 @@ def home_related():
 GUIDES = ['guides', 'guides/fixed-rate-ending', 'guides/product-transfer-or-remortgage']
 
 def sitemap():
-    urls = [BASE + '/'] + [f"{BASE}/{o['slug']}/" for o in PAGES] + [f'{BASE}/{g}/' for g in GUIDES]
+    urls = [BASE + '/'] + [f"{BASE}/{o['slug']}/" for o in PAGES] + [f'{BASE}/{g}/' for g in GUIDES] + [f"{BASE}/{o['slug']}/" for o in SD_PAGES]
     body = ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -858,7 +1113,7 @@ home = re.sub(r'<!-- related:start -->.*?<!-- related:end -->', lambda m: home_r
 open(f'{OUT}/index.html', 'w').write(home)
 open(f'{OUT}/sitemap.xml', 'w').write(sitemap())
 
-for p in PAGES:
+for p in PAGES + SD_PAGES:
     os.makedirs(f"{OUT}/{p['slug']}", exist_ok=True)
     open(f"{OUT}/{p['slug']}/index.html", 'w').write(page(p))
 print([p['slug'] for p in PAGES])
