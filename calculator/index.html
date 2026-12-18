@@ -80,7 +80,7 @@
   --brand-fg: #E8E6FF;
   --accent: #5955D8;
   --accent-soft: #EBEAFD;
-  --save: #12805C;
+  --save: #0F7350;
   --save-soft: #E3F4EC;
   --warn: #9A5B00;
   --warn-soft: #FFF3DC;
@@ -223,6 +223,16 @@ footer .wrap { padding-block: 22px 32px; font-size: 13px; color: var(--muted); d
 footer a { color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 599px) {
+  .chart-wrap svg text { font-size: 18px; }
+  .linkbtn { display: inline-flex; align-items: center; min-height: 44px; }
+  details.table summary { min-height: 44px; padding-block: 11px; }
+  input[type="range"] { height: 44px; margin: 0; }
+}
+/* Two columns only: from 532px the three figures fit on one row. */
+@media (max-width: 531px) {
+  .stats > .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 </style>
 </head>
 <body>
