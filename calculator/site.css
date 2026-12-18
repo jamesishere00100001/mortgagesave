@@ -9,7 +9,7 @@
   --brand-fg: #E8E6FF;
   --accent: #5955D8;
   --accent-soft: #EBEAFD;
-  --save: #12805C;
+  --save: #0F7350;
   --save-soft: #E3F4EC;
   --warn: #9A5B00;
   --warn-soft: #FFF3DC;
@@ -171,3 +171,13 @@ footer a { color: var(--muted); }
 #cmp th, #cmp td { padding-inline: 6px; }
 .price-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .price-links a { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); text-decoration: none; font-weight: 600; font-size: 14.5px; }
+@media (max-width: 599px) {
+  .chart-wrap svg text { font-size: 18px; }
+  .linkbtn { display: inline-flex; align-items: center; min-height: 44px; }
+  details.table summary { min-height: 44px; padding-block: 11px; }
+  input[type="range"] { height: 44px; margin: 0; }
+}
+/* Two columns only: from 532px the three figures fit on one row. */
+@media (max-width: 531px) {
+  .stats > .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
