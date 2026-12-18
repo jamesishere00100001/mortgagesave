@@ -1102,9 +1102,32 @@ def home_related():
 # Hand-written article pages (not generated here), kept in the sitemap.
 GUIDES = ['guides', 'guides/fixed-rate-ending', 'guides/product-transfer-or-remortgage']
 
+# Date each page's own content last changed, for <lastmod> in the sitemap ('' is
+# the home page). Update it in the same PR as the change. Sitewide edits (nav,
+# styles, the "More calculators" block) don't count.
+LASTMOD = {
+    '': '2026-11-24',
+    'lump-sum-overpayment-calculator': '2026-11-24',
+    'mortgage-overpayment-allowance-calculator': '2026-11-24',
+    'fixed-rate-ending-calculator': '2026-12-10',
+    'overpay-mortgage-or-save-calculator': '2026-11-24',
+    'stamp-duty-calculator': '2026-12-10',
+    'loan-to-value-calculator': '2026-12-10',
+    'how-much-can-i-borrow-calculator': '2026-11-24',
+    '2-year-vs-5-year-fix-calculator': '2026-11-24',
+    'leave-fixed-rate-early-calculator': '2026-11-24',
+    'early-repayment-charge-calculator': '2026-12-10',
+    'average-mortgage-rates': '2026-12-10',
+    'guides': '2026-12-10',
+    'guides/fixed-rate-ending': '2026-12-10',
+    'guides/product-transfer-or-remortgage': '2026-12-10',
+}
+SD_LASTMOD = '2026-12-10'  # every stamp-duty-on-<price> page
+
 def sitemap():
-    urls = [BASE + '/'] + [f"{BASE}/{o['slug']}/" for o in PAGES] + [f'{BASE}/{g}/' for g in GUIDES] + [f"{BASE}/{o['slug']}/" for o in SD_PAGES]
-    body = ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)
+    slugs = [''] + [o['slug'] for o in PAGES] + GUIDES
+    urls = [(f'{BASE}/{g}/' if g else f'{BASE}/', LASTMOD[g]) for g in slugs] + [(f"{BASE}/{o['slug']}/", SD_LASTMOD) for o in SD_PAGES]
+    body = ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
 import re
